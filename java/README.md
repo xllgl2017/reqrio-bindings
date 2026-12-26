@@ -22,7 +22,7 @@
 <dependency>
   <groupId>io.github.xllgl2017</groupId>
   <artifactId>reqrio</artifactId>
-  <version>0.3.0-beta1</version>
+  <version>0.4.2</version>
 </dependency>
 ```
 
