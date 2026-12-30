@@ -75,6 +75,7 @@ dependencies = [
 [[package]]
 name = "reqrio"
 version = "0.5.0-alpha1"
+source = "git+https://github.com/xllgl2017/reqrio.git?branch=main#84ad84cc4b05811699ce0cfa02ed00c77f18ec4e"
 dependencies = [
  "reqrio-json",
  "reqtls",
@@ -91,6 +92,7 @@ dependencies = [
 [[package]]
 name = "reqrio-json"
 version = "0.1.13"
+source = "git+https://github.com/xllgl2017/reqrio.git?branch=main#84ad84cc4b05811699ce0cfa02ed00c77f18ec4e"
 dependencies = [
  "serde",
  "serde_json",
@@ -99,6 +101,7 @@ dependencies = [
 [[package]]
 name = "reqtls"
 version = "0.5.0-alpha1"
+source = "git+https://github.com/xllgl2017/reqrio.git?branch=main#84ad84cc4b05811699ce0cfa02ed00c77f18ec4e"
 dependencies = [
  "bytemuck",
  "hex",
