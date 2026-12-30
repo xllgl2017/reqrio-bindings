@@ -47,7 +47,7 @@ jobs:
           cache-on-failure: true
       - name: build and test
         run: |
-          cargo build --package reqrio --features reqrio/staticlink
+          cargo build
       - name: Copy dylib
         run: cp target/${{ matrix.outdir }}/${{ matrix.file }} python/reqrio/
       - name: Setup Python

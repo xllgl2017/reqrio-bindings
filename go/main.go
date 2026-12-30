@@ -1,8 +1,8 @@
 package main
 
 /*
-git tag go/v0.4.0-alpha5
-git push origin go/v0.4.0-alpha5
+git tag go/v0.5.0-alpha1
+git push origin go/v0.5.0-alpha1
 */
 import (
 	"encoding/hex"
