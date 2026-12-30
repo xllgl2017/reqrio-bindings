@@ -78,6 +78,15 @@ Fingerprint *Fingerprint::fromCustom(const QJsonObject &custom, const QString &t
     return new Fingerprint(raw, parent);
 }
 
+QByteArray Fingerprint::browserFinger() const {
+    size_t len = 0;
+    auto ptr = Fingerprint_get_browser(this->raw_ptr, &len);
+    if (!ptr) {
+        return QByteArray::fromRawData(reinterpret_cast<const char *>(ptr), static_cast<int>(len));
+    }
+    return {};
+}
+
 void Fingerprint::addCipherSuite(const uint16_t suite) const {
     Fingerprint_add_cipher_suite(this->raw_ptr, suite);
 }

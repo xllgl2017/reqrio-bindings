@@ -11,8 +11,8 @@ crate-type = ['cdylib']
 
 
 [dependencies]
-reqrio = { git = "https://github.com/xllgl2017/reqrio.git", branch = "main", features = ["quic", "serde"] }
-#reqrio = { path = "../reqrio", features = ["quic", "serde"] }
+#reqrio = { git = "https://github.com/xllgl2017/reqrio.git", branch = "main", features = ["quic", "serde"] }
+reqrio = { path = "../reqrio", features = ["quic", "serde", "staticlink"] }
 
 
 [features]

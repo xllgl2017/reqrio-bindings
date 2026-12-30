@@ -1,6 +1,7 @@
 package org.xllgl2017;
 
 import com.sun.jna.Pointer;
+import com.sun.jna.ptr.LongByReference;
 import com.sun.jna.ptr.PointerByReference;
 import org.xllgl2017.tls.*;
 
@@ -136,6 +137,12 @@ public class Fingerprint {
         Pointer pointer = REQRIO.Fingerprint_from_idx(idx, auth, ".", (byte) (sec_full ? 1 : 0), err);
         util.check_err_pointer(err);
         return new Fingerprint(pointer);
+    }
+
+    public byte[] browser_finger() {
+        LongByReference len = new LongByReference();
+        Pointer ptr = REQRIO.Fingerprint_get_browser(raw, len);
+        return ptr.getByteArray(0, (int) len.getValue());
     }
 
     /**

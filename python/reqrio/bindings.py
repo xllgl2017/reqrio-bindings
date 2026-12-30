@@ -94,7 +94,7 @@ DLL.Cipher_decrypt.argtypes = [
 ]
 DLL.Cipher_decrypt.restype = c_int
 
-DLL.Cipher_free.argtypes = [c_void_p]
+DLL.Cipher_drop.argtypes = [c_void_p]
 
 DLL.u8_free.argtypes = [POINTER(c_ubyte), c_size_t]
 DLL.u8_free.restype = None

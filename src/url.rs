@@ -1,8 +1,8 @@
-use crate::export::{check_run, handle_err1, handle_err2};
-use crate::{RlsError, Url};
 use std::ffi::CStr;
 use std::os::raw::c_char;
 use std::ptr::null_mut;
+use reqrio::{RlsError, Url};
+use crate::{check_run, handle_err1, handle_err2};
 
 #[unsafe(no_mangle)]
 #[allow(non_snake_case)]

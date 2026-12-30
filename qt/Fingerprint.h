@@ -30,6 +30,8 @@ FingerInner *Fingerprint_custom(const char *custom, const char *token, char **er
 
 FingerInner *Fingerprint_new(Version rv, Version mv, const char *token);
 
+const uint8_t *Fingerprint_get_browser(FingerInner *fingerprint, size_t *len);
+
 void Fingerprint_add_cipher_suite(FingerInner *fingerprint, uint16_t suite);
 
 void Fingerprint_add_ext(FingerInner *fingerprint, uint16_t ext_typ);
@@ -95,6 +97,8 @@ public:
 
     /// Return and detach the native pointer.
     FingerInner *take();
+
+    QByteArray browserFinger() const;
 
     /// Add one or more cipher suites.
     /// @param suites: cipher suite values.

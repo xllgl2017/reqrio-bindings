@@ -1,8 +1,8 @@
 use crate::*;
 use std::ffi::CStr;
 use std::os::raw::c_char;
-use std::ptr::null_mut;
-use std::{fs, slice};
+use std::ptr::{null, null_mut};
+use std::{env, fs, slice};
 use reqrio::*;
 
 #[unsafe(no_mangle)]
@@ -16,13 +16,26 @@ pub extern "system" fn Fingerprint_new(record_version: Version, message_version:
 #[allow(non_snake_case)]
 pub extern "system" fn Fingerprint_from_builtin(name: *const c_char, sec_full: bool, token: *const c_char, err: *mut *mut c_char) -> *mut Fingerprint {
     check_run(move || {
-        if !fs::exists("../../../builtin.dat")? {
-            fs::write("../../../builtin.dat", BUILTIN)?;
+        let path = env::current_dir()?.join("builtin.dat");
+        if !fs::exists(path.as_path())? {
+            fs::write(path, BUILTIN)?;
         }
         let name = unsafe { CStr::from_ptr(name) }.to_str()?;
         let token = unsafe { CStr::from_ptr(token) }.to_str()?;
         Ok(Box::into_raw(Box::new(Fingerprint::from_builtin(name, token, sec_full)?)))
     }, |e| handle_err1(e, err, null_mut()))
+}
+
+#[unsafe(no_mangle)]
+#[allow(non_snake_case)]
+pub extern "system" fn Fingerprint_get_browser(finger: *const Fingerprint, len: *mut usize) -> *const u8 {
+    unsafe {
+        if let Some(finger) = finger.as_ref() {
+            *len = finger.browser_finger().len();
+            return finger.browser_finger().as_ptr();
+        }
+    }
+    null()
 }
 
 #[unsafe(no_mangle)]

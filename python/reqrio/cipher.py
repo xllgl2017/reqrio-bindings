@@ -84,5 +84,5 @@ class Cipher:
 
     def __del__(self):
         if hasattr(self, "cipher") and self.cipher:
-            DLL.Cipher_free(self.cipher)
+            DLL.Cipher_drop(self.cipher)
             self.cipher = None

@@ -12,6 +12,7 @@ package reqrio
 extern void *Fingerprint_new(uint16_t rv, uint16_t mv, const char *token);
 extern void *Fingerprint_from_builtin(const char *name, bool sec_full, const char *token, char **err);
 extern void *Fingerprint_from_idx(size_t idx, const char *auth, const char *path, bool sec_full, char **err);
+extern const uint8_t *Fingerprint_get_browser(void *finger, size_t *len);
 extern void Fingerprint_add_cipher_suite(void *finger, uint16_t suite);
 extern void Fingerprint_add_ext(void *finger, uint16_t ext_typ);
 extern void Fingerprint_add_ext_alpn(void *finger, uint16_t ext_typ, const char *alpn);
@@ -47,6 +48,16 @@ import (
 // Fingerprint represents a TLS fingerprint configuration.
 type Fingerprint struct {
 	rawPtr unsafe.Pointer
+}
+
+func (fingerprint *Fingerprint) BrowserFinger() []byte {
+	var length C.size_t
+	bytePtr := C.Fingerprint_get_browser(fingerprint.rawPtr, &length)
+	if bytePtr == nil {
+		return nil
+	}
+	bytes := C.GoBytes(unsafe.Pointer(bytePtr), C.int(length))
+	return bytes
 }
 
 // NewFingerprint creates a custom fingerprint.

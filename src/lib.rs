@@ -1,13 +1,14 @@
-use std::ffi::CString;
-use std::os::raw::c_char;
-use std::sync::LazyLock;
-use reqrio::HlsError;
-
 mod req;
 mod wss;
 mod coder;
 mod cipher;
 mod hasher;
+mod url;
+
+use reqrio::HlsError;
+use std::ffi::CString;
+use std::os::raw::c_char;
+use std::sync::LazyLock;
 
 type HlsResult<T> = Result<T, HlsError>;
 

@@ -64,7 +64,7 @@ pub extern "C" fn Hmac_update(hasher: *mut Hmac, data: *const u8, len: usize) ->
 #[allow(non_snake_case)]
 pub extern "C" fn Hmac_finalize(hasher: *mut Hmac, out: *mut *mut u8, out_len: &mut usize) -> i32 {
     || -> Result<i32, RlsError>{
-        let mut hmac = unsafe { Box::from_raw(hasher) };
+        let hmac = unsafe { Box::from_raw(hasher) };
         let mut hash_bs = hmac.finalize()?.to_vec();
         unsafe {
             *out = hash_bs.as_mut_ptr();

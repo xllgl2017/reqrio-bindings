@@ -116,6 +116,8 @@ public interface ReqrioLibrary extends Library {
 
     Pointer Fingerprint_random(String token, PointerByReference err);
 
+    Pointer Fingerprint_get_browser(Pointer pointer, LongByReference len);
+
     void Fingerprint_add_cipher_suite(Pointer finger, int suite);
 
     void Fingerprint_add_ext(Pointer finger, int typ);

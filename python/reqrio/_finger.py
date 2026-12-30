@@ -1,5 +1,6 @@
 from _ctypes import byref
-from ctypes import c_char_p, POINTER, c_void_p, c_ubyte, c_size_t, c_bool, c_uint16, c_uint8, c_uint32, c_uint64
+from ctypes import c_char_p, POINTER, c_void_p, c_ubyte, c_size_t, c_bool, c_uint16, c_uint8, c_uint32, c_uint64, \
+    string_at
 from reqrio.tls import CipherSuite, SignatureAlgorithm, CompressionMethod, NamedCurve, Version, EcPointFormat, \
     ExtensionType, PskMode
 
@@ -16,6 +17,9 @@ DLL.Fingerprint_from_builtin.restype = c_void_p
 
 DLL.Fingerprint_from_idx.argtypes = [c_size_t, c_char_p, c_char_p, c_bool, POINTER(c_char_p)]
 DLL.Fingerprint_from_idx.restype = c_void_p
+
+DLL.Fingerprint_get_browser.argtypes = [c_void_p, POINTER(c_size_t)]
+DLL.Fingerprint_get_browser.restype = POINTER(c_ubyte)
 
 DLL.Fingerprint_add_cipher_suite.argtypes = [c_void_p, c_uint16]
 DLL.Fingerprint_add_ext.argtypes = [c_void_p, c_uint16]
@@ -165,6 +169,13 @@ class Fingerprint:
         """
         ptr = DLL.Fingerprint_new(rv.value, mv.value, token.encode('utf-8'))
         return Fingerprint(ptr)
+
+    def browser_finger(self) -> bytes:
+        len = c_size_t(0)
+        ptr = DLL.Fingerprint_get_browser(self._raw, byref(len))
+        if ptr:
+            return string_at(ptr, len.value)
+        return bytes()
 
     def add_cipher_suite(self, suite: Union[CipherSuite, int]):
         """Add a cipher suite.

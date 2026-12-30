@@ -57,7 +57,7 @@ pub extern "C" fn Cipher_decrypt(cipher: *mut Cipher, ct: *const u8, ct_len: usi
 
 #[unsafe(no_mangle)]
 #[allow(non_snake_case)]
-pub extern "C" fn Cipher_free(cipher: *mut Cipher) {
+pub extern "C" fn Cipher_drop(cipher: *mut Cipher) {
     if cipher.is_null() { return; }
     let cipher = unsafe { Box::from_raw(cipher) };
     drop(cipher);

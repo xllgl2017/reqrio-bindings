@@ -124,6 +124,15 @@ class Fingerprint {
 
     }
 
+    browser_finger() {
+        const lenPtr = Buffer.alloc(8);
+        let ptr = this.library.Fingerprint_get_browser(this.ptr, lenPtr);
+        if (ptr !== null) {
+            const len = Number(lenPtr.readBigUInt64LE(0));
+            return Buffer.from(ref.reinterpret(ptr, len))
+        }
+    }
+
     /**
      * Add a cipher suite to the fingerprint.
      * @param {CipherSuite|number} suite Cipher suite ID.
