@@ -14,7 +14,7 @@ type HlsResult<T> = Result<T, HlsError>;
 
 static CONVERT_ERROR: LazyLock<CString> = LazyLock::new(|| unsafe { CString::from_vec_unchecked(b"convert error fail".to_vec()) });
 
-static BUILTIN: &[u8] = include_bytes!("../../reqrio/builtin.dat");
+static BUILTIN: &[u8] = include_bytes!("../builtin.dat");
 
 
 fn handle_err1<T, E: ToString>(e: E, err: *mut *mut c_char, t: T) -> T {
@@ -39,27 +39,3 @@ pub(crate) extern "C" fn u8_free(ptr: *mut u8, len: usize) {
     let data = unsafe { Vec::from_raw_parts(ptr, len, len) };
     drop(data);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
